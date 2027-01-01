@@ -61,4 +61,5 @@ exec npx axe "$URL" \
   --chrome-path "$CHROME_PATH" \
   --chromedriver-path "$DRIVER_PATH" \
   --chrome-options="no-sandbox,disable-dev-shm-usage,disable-gpu" \
+  --load-delay 2000 \
   --exit

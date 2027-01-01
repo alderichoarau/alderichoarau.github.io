@@ -11,6 +11,8 @@
     "language": "Langue",
     "french": "Français",
     "english": "Anglais",
+    "mainMenu": "Navigation principale",
+    "mobileMenu": "Navigation mobile",
     "openMobileMenu": "Ouvrir le menu",
     "closeMobileMenu": "Fermer le menu",
     "languageSelector": "Sélecteur de langue"

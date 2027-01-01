@@ -59,7 +59,7 @@ describe('ScrollAnimationService', () => {
 
     const callsBefore = mockObserve.mock.calls.length;
     service.observeElement(el); // element already in animatedElements — should skip
-    expect(mockObserve.mock.calls.length).toBe(callsBefore);
+    expect(mockObserve.mock.calls).toHaveLength(callsBefore);
     document.body.removeChild(el);
   });
 
@@ -124,7 +124,7 @@ describe('ScrollAnimationService', () => {
       {} as IntersectionObserver
     );
 
-    expect(mockUnobserve.mock.calls.length).toBe(1); // unobserved only once
+    expect(mockUnobserve.mock.calls).toHaveLength(1); // unobserved only once
     document.body.removeChild(el);
   });
 

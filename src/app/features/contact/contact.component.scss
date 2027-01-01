@@ -23,7 +23,11 @@
     font-weight: 600;
     margin-bottom: 2rem;
     backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    }
 
     &:hover {
       transform: translateY(-2px);
@@ -68,7 +72,11 @@
     border: 1px solid var(--card-border) !important;
     border-radius: 20px !important;
     backdrop-filter: blur(20px) !important;
-    transition: all 0.3s ease !important;
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease !important;
+    }
 
     &:hover {
       transform: translateY(-4px) !important;
@@ -103,7 +111,13 @@
   border-radius: 12px !important;
   font-weight: 500 !important;
   text-decoration: none !important;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+      border-color 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+      box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+      transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+  }
   border: 2px solid transparent !important;
   background: var(--card-bg) !important;
   color: var(--text-primary) !important;

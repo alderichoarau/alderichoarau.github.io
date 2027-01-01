@@ -25,7 +25,7 @@ describe('CertificationsComponent', () => {
   });
 
   it('should have 5 certifications', () => {
-    expect(component.certifications.length).toBe(5);
+    expect(component.certifications).toHaveLength(5);
   });
 
   it('should include AZ-900 certification', () => {
@@ -45,7 +45,7 @@ describe('CertificationsComponent', () => {
   });
 
   it('should have 3 languages', () => {
-    expect(component.languages.length).toBe(3);
+    expect(component.languages).toHaveLength(3);
   });
 
   it('should have French with 3 dots', () => {
@@ -71,28 +71,28 @@ describe('CertificationsComponent', () => {
 
   it('should render one cert-card per certification', () => {
     const cards = fixture.nativeElement.querySelectorAll('.cert-card');
-    expect(cards.length).toBe(component.certifications.length);
+    expect(cards).toHaveLength(component.certifications.length);
   });
 
   it('should render one lang-item per language', () => {
     const items = fixture.nativeElement.querySelectorAll('.lang-item');
-    expect(items.length).toBe(component.languages.length);
+    expect(items).toHaveLength(component.languages.length);
   });
 
   it('should render obtained badge on each certification', () => {
     const badges = fixture.nativeElement.querySelectorAll('.obtained-badge');
-    expect(badges.length).toBe(component.certifications.length);
+    expect(badges).toHaveLength(component.certifications.length);
   });
 
   it('should render 9 dots total (3 per language)', () => {
     const dots = fixture.nativeElement.querySelectorAll('.dot');
-    expect(dots.length).toBe(9);
+    expect(dots).toHaveLength(9);
   });
 
   it('should render correct filled dots per language', () => {
     const langItems = fixture.nativeElement.querySelectorAll('.lang-item');
-    expect(langItems[0].querySelectorAll('.dot.filled').length).toBe(3); // FR
-    expect(langItems[1].querySelectorAll('.dot.filled').length).toBe(2); // EN
-    expect(langItems[2].querySelectorAll('.dot.filled').length).toBe(1); // ES
+    expect(langItems[0].querySelectorAll('.dot.filled')).toHaveLength(3); // FR
+    expect(langItems[1].querySelectorAll('.dot.filled')).toHaveLength(2); // EN
+    expect(langItems[2].querySelectorAll('.dot.filled')).toHaveLength(1); // ES
   });
 });

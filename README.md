@@ -5,7 +5,7 @@
 ![NPM](https://img.shields.io/badge/npm-DD0031?style=for-the-badge&logo=npm&logoColor=white)
 [![Vitest](https://img.shields.io/badge/Tested%20with-Vitest-6E9F18?style=for-the-badge&logo=vitest)](https://vitest.dev/)
 [![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub%20Pages-green?style=for-the-badge&logo=github)](https://pages.github.com/)
-<!-- deps-badge --> ![Dependencies](https://img.shields.io/badge/dependencies-not_yet_updated-lightgrey?style=for-the-badge)
+[![Dependencies](https://img.shields.io/github/last-commit/alderichoarau/alderichoarau.github.io/main?path=package-lock.json&label=dependencies%20updated&style=for-the-badge)](https://github.com/alderichoarau/alderichoarau.github.io/commits/main/package-lock.json)
 
 Freelance landing page built with Angular 22, deployed on GitHub Pages.
 
@@ -164,19 +164,20 @@ Coverage target: **80%** statements / functions / lines.
 
 ### GitHub Actions Workflows
 
-| File                    | Trigger                       | Role                                                                                                          |
-| ----------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `ci.yml`                | PR + push to `main` + manual  | Lint → Format check → Test → Build                                                                            |
-| `a11y.yml`              | PR + push to `main` + manual  | Accessibility audit (axe-core) — PR/push job audits this branch's build, manual dispatch audits the live site |
-| `sca.yml`               | PR + push to `main` + manual  | Dependency vulnerability scan (Trivy)                                                                         |
-| `secrets-scan.yml`      | PR + push to `main` + manual  | Leaked secret scan (gitleaks)                                                                                 |
-| `dast.yml`              | Manual (`workflow_dispatch`)  | OWASP ZAP baseline scan against the real deployed site                                                        |
-| `sonar.yml`             | Push to `main` + PR + manual  | Generate coverage → SonarCloud analysis (SAST)                                                                |
-| CodeQL                  | GitHub default setup (weekly) | SAST, no workflow file — configured under repo Settings → Code security                                       |
-| `dependency-review.yml` | Pull Request                  | Audit new dependencies                                                                                        |
-| `deploy.yml`            | Manual (`workflow_dispatch`)  | Lint → Test → Build → Deploy to GitHub Pages                                                                  |
-| `release-prepare.yml`   | Manual (`workflow_dispatch`)  | Bump version, open the release PR                                                                             |
-| `release-publish.yml`   | Release PR merged             | Create the git tag + GitHub release                                                                           |
+| File                        | Trigger                       | Role                                                                                                          |
+| --------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `ci.yml`                    | PR + push to `main` + manual  | Lint → Format check → Test → Build                                                                            |
+| `a11y.yml`                  | PR + push to `main` + manual  | Accessibility audit (axe-core) — PR/push job audits this branch's build, manual dispatch audits the live site |
+| `sca.yml`                   | PR + push to `main` + manual  | Dependency vulnerability scan (Trivy)                                                                         |
+| `secrets-scan.yml`          | PR + push to `main` + manual  | Leaked secret scan (gitleaks)                                                                                 |
+| `dast.yml`                  | Manual (`workflow_dispatch`)  | OWASP ZAP baseline scan against the real deployed site                                                        |
+| `sonar.yml`                 | Push to `main` + PR + manual  | Generate coverage → SonarCloud analysis (SAST)                                                                |
+| CodeQL                      | GitHub default setup (weekly) | SAST, no workflow file — configured under repo Settings → Code security                                       |
+| `dependency-review.yml`     | Pull Request                  | Audit new dependencies                                                                                        |
+| `dependabot-auto-merge.yml` | Dependabot pull request       | Approve and auto-merge the group of npm patch updates                                                         |
+| `deploy.yml`                | Manual (`workflow_dispatch`)  | Lint → Test → Build → Deploy to GitHub Pages                                                                  |
+| `release-prepare.yml`       | Manual (`workflow_dispatch`)  | Bump version, open the release PR                                                                             |
+| `release-publish.yml`       | Release PR merged             | Create the git tag + GitHub release                                                                           |
 
 `sca.yml`/`secrets-scan.yml`/`dast.yml`/`a11y.yml` used to be jobs inside `ci.yml` (`a11y`, `security`) — split into their own files for a named badge/check per category, same convention as `azure-quiz-frontend`/`azure-quiz-backend`. No Container/IaC scan here: this repo has no Dockerfile/Helm/Terraform, nothing for that category to check.
 

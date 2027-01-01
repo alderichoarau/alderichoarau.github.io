@@ -31,7 +31,7 @@ describe('TechnologiesComponent', () => {
   });
 
   it('should have 6 categories (all + 5 real)', () => {
-    expect(component.categories.length).toBe(6);
+    expect(component.categories).toHaveLength(6);
     expect(component.categories[0].key).toBe('all');
   });
 
@@ -56,12 +56,12 @@ describe('TechnologiesComponent', () => {
   it('should return all technologies when key is all', () => {
     const fn = component.getCategoryTechnologies();
     const all = fn('all');
-    expect(all.length).toBe(component.technologies().length);
+    expect(all).toHaveLength(component.technologies().length);
   });
 
   it('should render category blocks', () => {
     const blocks = fixture.nativeElement.querySelectorAll('.category-block');
-    expect(blocks.length).toBe(5); // slice(1) — sans "all"
+    expect(blocks).toHaveLength(5); // slice(1) — sans "all"
   });
 
   it('should render tech pills inside blocks', () => {

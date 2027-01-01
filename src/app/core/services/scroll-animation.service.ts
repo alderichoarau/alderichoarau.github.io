@@ -5,7 +5,7 @@ import { Injectable, signal, WritableSignal } from '@angular/core';
 })
 export class ScrollAnimationService {
   private observer?: IntersectionObserver;
-  private animatedElements = new Set<Element>();
+  private readonly animatedElements = new Set<Element>();
 
   private readonly initialized: WritableSignal<boolean> = signal(false);
 

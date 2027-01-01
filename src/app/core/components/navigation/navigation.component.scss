@@ -7,15 +7,13 @@
   background: rgba(36, 48, 64, 0.95);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
   &.scrolled {
     background: rgba(36, 48, 64, 0.98);
     box-shadow: 0 4px 32px rgba(0, 0, 0, 0.3);
-
-    .logo {
-      transform: scale(0.95);
-    }
   }
 
   .nav-container {
@@ -26,38 +24,6 @@
     justify-content: space-between;
     align-items: center;
     width: 100%;
-  }
-
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    text-decoration: none;
-    letter-spacing: -0.02em;
-    transition: all 0.3s ease;
-
-    .logo-icon {
-      font-size: 2rem;
-      color: var(--accent-color);
-      transition: transform 0.3s ease;
-      padding-left: 2;
-    }
-
-    .logo-text {
-      background: var(--gradient-primary);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    &:hover {
-      .logo-icon {
-        transform: rotate(180deg);
-      }
-    }
   }
 
   .nav-content {
@@ -81,13 +47,22 @@
       font-weight: 500;
       font-size: 0.9rem;
       border-radius: 8px;
-      transition: all 0.3s ease;
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          color 0.3s ease,
+          background-color 0.3s ease,
+          transform 0.3s ease;
+      }
       position: relative;
 
       mat-icon {
         font-size: 1.1rem;
         opacity: 0.8;
-        transition: all 0.3s ease;
+        @media (prefers-reduced-motion: no-preference) {
+          transition:
+            opacity 0.3s ease,
+            transform 0.3s ease;
+        }
       }
 
       &:hover {
@@ -113,7 +88,11 @@
       color: var(--primary-bg) !important;
       font-weight: 600;
       box-shadow: 0 4px 15px rgba(0, 212, 170, 0.3);
-      transition: all 0.3s ease;
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
 
       mat-icon {
         font-size: 1rem;
@@ -126,24 +105,6 @@
         box-shadow: 0 6px 20px rgba(0, 212, 170, 0.4);
       }
     }
-
-    // Portfolio dropdown trigger styling
-    .dropdown-trigger {
-      .dropdown-arrow {
-        margin-left: 0.25rem;
-        font-size: 0.9rem;
-        transition: transform 0.2s ease;
-      }
-
-      &[aria-expanded='true'] {
-        color: var(--accent-color);
-        background: rgba(0, 212, 170, 0.08);
-
-        .dropdown-arrow {
-          transform: rotate(180deg);
-        }
-      }
-    }
   }
 
   .language-switcher {
@@ -152,7 +113,11 @@
 
     .lang-trigger {
       color: var(--accent-color);
-      transition: all 0.3s ease;
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          background-color 0.3s ease,
+          transform 0.3s ease;
+      }
 
       &:hover {
         background: rgba(0, 212, 170, 0.08);
@@ -164,7 +129,11 @@
   .mobile-menu-toggle {
     display: none;
     color: var(--text-primary);
-    transition: all 0.3s ease;
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+    }
 
     &:hover {
       background: rgba(0, 212, 170, 0.08);
@@ -182,7 +151,9 @@
     z-index: 999;
     visibility: hidden;
     opacity: 0;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+      opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     &.open {
       visibility: visible;
@@ -193,8 +164,10 @@
       position: absolute;
       top: 0;
       left: 0;
-      right: 0;
-      bottom: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
       background: rgba(0, 0, 0, 0.7);
       backdrop-filter: blur(4px);
     }
@@ -212,7 +185,9 @@
       padding: 1.25rem;
       box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
       transform: translateY(-20px) scale(0.9);
-      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      @media (prefers-reduced-motion: no-preference) {
+        transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
       overflow-y: auto;
 
       @media (max-width: 480px) {
@@ -241,7 +216,12 @@
         font-weight: 500;
         font-size: 0.95rem;
         border-radius: 14px;
-        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        @media (prefers-reduced-motion: no-preference) {
+          transition:
+            color 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+            background-color 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+            transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
         margin-bottom: 0.25rem;
         min-height: 48px; // Better touch target
 
@@ -249,7 +229,11 @@
           font-size: 1.3rem;
           color: var(--accent-color);
           opacity: 0.8;
-          transition: all 0.3s ease;
+          @media (prefers-reduced-motion: no-preference) {
+            transition:
+              opacity 0.3s ease,
+              transform 0.3s ease;
+          }
           min-width: 24px;
           display: flex;
           align-items: center;
@@ -281,23 +265,6 @@
           mat-icon {
             font-size: 1.2rem;
           }
-        }
-      }
-
-      // Portfolio sub-links styling
-      .mobile-sub-link {
-        margin-left: 1rem;
-        padding-left: 0.75rem !important;
-        font-size: 0.9rem !important;
-        border-left: 2px solid rgba(var(--accent-rgb, 0, 212, 170), 0.3);
-
-        mat-icon {
-          font-size: 1.1rem !important;
-          opacity: 0.7;
-        }
-
-        &:hover {
-          border-left-color: var(--accent-color);
         }
       }
 
@@ -334,7 +301,11 @@
           border-radius: 16px;
           min-height: 48px;
           box-shadow: 0 6px 20px rgba(0, 212, 170, 0.3);
-          transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+          @media (prefers-reduced-motion: no-preference) {
+            transition:
+              transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+              box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+          }
 
           mat-icon {
             font-size: 1.2rem;
@@ -391,7 +362,14 @@
             border-radius: 12px;
             background: rgba(var(--primary-rgb), 0.05);
             color: var(--text-secondary);
-            transition: all 0.3s ease;
+            @media (prefers-reduced-motion: no-preference) {
+              transition:
+                color 0.3s ease,
+                background-color 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                transform 0.3s ease;
+            }
             min-height: 44px;
 
             .flag-icon {
@@ -587,39 +565,14 @@
     .nav-container {
       padding: 0 16px;
     }
-
-    .logo {
-      font-size: 1.3rem;
-      gap: 0.5rem;
-
-      .logo-text {
-        font-size: 1.1rem;
-      }
-
-      .logo-icon {
-        font-size: 1.5rem;
-      }
-    }
   }
 }
 
-// Mobile - more compact logo
+// Mobile
 @media (max-width: 480px) {
   .portfolio-navbar {
     .nav-container {
       padding: 0 12px;
-    }
-
-    .logo {
-      font-size: 1.2rem;
-
-      .logo-text {
-        display: none; // Show only icon on very small screens
-      }
-
-      .logo-icon {
-        font-size: 1.8rem;
-      }
     }
 
     .nav-content {
@@ -633,14 +586,6 @@
   .portfolio-navbar {
     .nav-container {
       padding: 0 8px;
-    }
-
-    .logo {
-      gap: 0.25rem;
-
-      .logo-icon {
-        font-size: 1.6rem;
-      }
     }
 
     .language-switcher,
@@ -669,7 +614,9 @@
     color: var(--text-secondary) !important;
     height: auto !important;
     padding: 12px 16px !important;
-    transition: all 0.3s ease !important;
+    transition:
+      color 0.3s ease,
+      background-color 0.3s ease !important;
 
     &:hover {
       background: rgba(0, 212, 170, 0.08) !important;

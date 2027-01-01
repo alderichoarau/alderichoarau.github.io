@@ -78,7 +78,7 @@ describe('SeoService', () => {
 
     const data = JSON.parse(script.textContent || '{}');
     expect(data['@type']).toBe('FAQPage');
-    expect(data.mainEntity.length).toBe(2);
+    expect(data.mainEntity).toHaveLength(2);
     expect(data.mainEntity[0].name).toBe('Q1');
   });
 
@@ -87,7 +87,7 @@ describe('SeoService', () => {
     service.addFAQStructuredData([{ question: 'Q2', answer: 'A2' }]);
 
     const scripts = document.querySelectorAll('#faq-structured-data');
-    expect(scripts.length).toBe(1);
+    expect(scripts).toHaveLength(1);
 
     const data = JSON.parse((scripts[0] as HTMLScriptElement).textContent || '{}');
     expect(data.mainEntity[0].name).toBe('Q2');
@@ -105,7 +105,7 @@ describe('SeoService', () => {
     expect(script).toBeTruthy();
     const data = JSON.parse(script.textContent || '{}');
     expect(data['@type']).toBe('BreadcrumbList');
-    expect(data.itemListElement.length).toBe(2);
+    expect(data.itemListElement).toHaveLength(2);
     expect(data.itemListElement[0].position).toBe(1);
   });
 
@@ -114,7 +114,7 @@ describe('SeoService', () => {
     service.addBreadcrumbStructuredData([{ name: 'B', url: '/b' }]);
 
     const scripts = document.querySelectorAll('#breadcrumb-structured-data');
-    expect(scripts.length).toBe(1);
+    expect(scripts).toHaveLength(1);
     const data = JSON.parse((scripts[0] as HTMLScriptElement).textContent || '{}');
     expect(data.itemListElement[0].name).toBe('B');
   });

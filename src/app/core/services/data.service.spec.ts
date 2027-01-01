@@ -84,7 +84,7 @@ describe('DataService', () => {
   it('should expose faq as a signal', () => {
     const faqs = service.faq();
     expect(Array.isArray(faqs)).toBe(true);
-    expect(faqs.length).toBe(7);
+    expect(faqs).toHaveLength(7);
   });
 
   it('should have correct faq ids', () => {

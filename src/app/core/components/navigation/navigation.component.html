@@ -1,7 +1,7 @@
 <mat-toolbar class="portfolio-navbar" [class.scrolled]="isScrolled()">
   <div class="nav-container">
     <div class="nav-content">
-      <nav class="nav-menu">
+      <nav class="nav-menu" [attr.aria-label]="'nav.mainMenu' | translate">
         <button mat-button (click)="navigateToSection('about')" class="nav-link">
           <mat-icon>person</mat-icon>
           <span>{{ 'nav.about' | translate }}</span>
@@ -91,16 +91,13 @@
 
   <!-- Mobile menu -->
   <div class="mobile-menu" [class.open]="mobileMenuOpen()">
-    <div
+    <button
+      type="button"
       class="mobile-menu-overlay"
       (click)="closeMobileMenu()"
-      (keydown.enter)="closeMobileMenu()"
-      (keydown.space)="closeMobileMenu()"
-      tabindex="0"
-      role="button"
       [attr.aria-label]="'nav.closeMobileMenu' | translate"
-    ></div>
-    <nav class="mobile-nav">
+    ></button>
+    <nav class="mobile-nav" [attr.aria-label]="'nav.mobileMenu' | translate">
       <button mat-button class="mobile-nav-link" (click)="navigateToSection('about')">
         <mat-icon>person</mat-icon>
         <span>{{ 'nav.about' | translate }}</span>

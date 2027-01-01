@@ -49,7 +49,9 @@
         border: 3px solid rgba(244, 162, 97, 0.3);
         border-top: 3px solid #f4a261;
         border-radius: 50%;
-        animation: spin 1s linear infinite;
+        @media (prefers-reduced-motion: no-preference) {
+          animation: spin 1s linear infinite;
+        }
       }
       @keyframes spin {
         0% {

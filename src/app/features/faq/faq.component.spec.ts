@@ -76,7 +76,7 @@ describe('FaqComponent', () => {
 
   it('should render one expansion panel per FAQ item', () => {
     const panels = fixture.nativeElement.querySelectorAll('mat-expansion-panel');
-    expect(panels.length).toBe(mockFAQs.length);
+    expect(panels).toHaveLength(mockFAQs.length);
   });
 
   it('should render an accordion', () => {

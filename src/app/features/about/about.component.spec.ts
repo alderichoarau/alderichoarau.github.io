@@ -52,7 +52,7 @@ describe('AboutComponent', () => {
 
   it('should render the three stats', () => {
     const stats = fixture.nativeElement.querySelectorAll('.stat');
-    expect(stats.length).toBe(3);
+    expect(stats).toHaveLength(3);
 
     const numbers = fixture.nativeElement.querySelectorAll('.stat-number');
     expect(numbers[0].textContent.trim()).toBe('10+');
@@ -62,7 +62,7 @@ describe('AboutComponent', () => {
 
   it('should render two CTA buttons', () => {
     const ctas = fixture.nativeElement.querySelectorAll('.hero-ctas .btn');
-    expect(ctas.length).toBe(2);
+    expect(ctas).toHaveLength(2);
 
     const primary = fixture.nativeElement.querySelector('.btn-primary') as HTMLAnchorElement;
     expect(primary.href).toContain('mailto:alderic.hoarau@gmail.com');
@@ -73,14 +73,14 @@ describe('AboutComponent', () => {
 
   it('should render three social links', () => {
     const socials = fixture.nativeElement.querySelectorAll('.social-link');
-    expect(socials.length).toBe(3);
+    expect(socials).toHaveLength(3);
   });
 
   it('should render the expertise card', () => {
     const card = fixture.nativeElement.querySelector('.hero-card');
     expect(card).toBeTruthy();
     const items = card.querySelectorAll('.expertise-item');
-    expect(items.length).toBe(5);
+    expect(items).toHaveLength(5);
   });
 
   it('should render the hero container', () => {

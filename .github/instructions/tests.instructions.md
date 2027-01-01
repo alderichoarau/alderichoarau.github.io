@@ -13,4 +13,4 @@ applyTo: '**/*.spec.ts,src/test-setup.ts,vitest.config.ts,scripts/a11y.sh'
 
 ## Accessibility
 
-`npm run a11y` must find no violation. It needs a site already served on port 4200 and Google Chrome, and downloads the matching ChromeDriver in `.cache/`. Axe does not open the menus: check the keyboard and the focus by hand when changing the navigation.
+`npm run a11y` must find no violation. It needs a site already served on port 4200 and Google Chrome, and downloads the matching ChromeDriver in `.cache/`. It waits 2 seconds, the time for the entrance animation to end: keep this delay in `a11y.yml` and `.gitlab-ci.yml` too. Axe does not open the menus: check the keyboard and the focus by hand when changing the navigation.

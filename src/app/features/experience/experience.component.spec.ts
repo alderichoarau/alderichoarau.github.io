@@ -25,7 +25,7 @@ describe('ExperienceComponent', () => {
   });
 
   it('should have 5 experience entries', () => {
-    expect(component.experiences.length).toBe(5);
+    expect(component.experiences).toHaveLength(5);
   });
 
   it('should have freelance as first entry', () => {
@@ -54,7 +54,7 @@ describe('ExperienceComponent', () => {
 
   it('should render one timeline entry per experience', () => {
     const entries = fixture.nativeElement.querySelectorAll('.timeline-entry');
-    expect(entries.length).toBe(component.experiences.length);
+    expect(entries).toHaveLength(component.experiences.length);
   });
 
   it('should mark only the last entry with .last class', () => {
@@ -71,6 +71,6 @@ describe('ExperienceComponent', () => {
 
   it('should render a timeline dot for each entry', () => {
     const dots = fixture.nativeElement.querySelectorAll('.timeline-dot');
-    expect(dots.length).toBe(component.experiences.length);
+    expect(dots).toHaveLength(component.experiences.length);
   });
 });

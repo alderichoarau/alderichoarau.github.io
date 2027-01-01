@@ -54,10 +54,13 @@ jobs:
           echo "Server never became ready" >&2
           exit 1
 
+      # --load-delay: during the entrance animation the text is still half transparent, and axe
+      # reports phantom color-contrast violations.
       - name: "Run axe-core accessibility audit"
         uses: alderichoarau/gha-setup-chrome-axe@v3
         with:
           target-url: "http://localhost:4200"
+          load-delay: "2000"
 
   a11y-live:
     name: "Accessibility audit (axe-core) — live site"

@@ -135,15 +135,15 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  background: rgba(16, 185, 129, 0.15);
+  // Opaque: the badge covers the white shirt of the avatar
+  background: #0b2e35;
   border: 1px solid rgba(16, 185, 129, 0.35);
   border-radius: 20px;
   padding: 4px 10px;
   font-size: 0.7rem;
   font-weight: 600;
-  color: #10b981;
+  color: #34d399;
   white-space: nowrap;
-  backdrop-filter: blur(8px);
 }
 
 .availability-dot {
@@ -151,7 +151,9 @@
   height: 6px;
   border-radius: 50%;
   background: #10b981;
-  animation: pulse-dot 2s infinite;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pulse-dot 2s infinite;
+  }
 }
 
 @keyframes pulse-dot {
@@ -240,7 +242,14 @@
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
-  transition: all 0.25s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      color 0.25s ease,
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.25s ease;
+  }
   border: 2px solid transparent;
   white-space: nowrap;
 
@@ -374,7 +383,13 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: var(--text-secondary);
   text-decoration: none;
-  transition: all 0.25s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      color 0.25s ease,
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease;
+  }
 
   mat-icon {
     font-size: 1.1rem;
@@ -426,7 +441,11 @@
   gap: 14px;
   padding: 12px;
   border-radius: 12px;
-  transition: all 0.25s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color 0.25s ease,
+      transform 0.25s ease;
+  }
   cursor: default;
 
   &:hover {
@@ -454,7 +473,9 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: all 0.25s ease;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 
   mat-icon {
     font-size: 1.1rem;

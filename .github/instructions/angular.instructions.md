@@ -16,7 +16,9 @@ applyTo: 'src/app/**,src/main.ts,src/styles.scss,src/assets/**'
 
 ## Styles
 
-- No `@angular/animations`: it is deprecated. Use CSS keyframes, and respect `prefers-reduced-motion`.
+- No `@angular/animations`: it is deprecated. Use CSS keyframes.
+- An animation, or a transition of `transform`, goes in `@media (prefers-reduced-motion: no-preference)`. The general rule of `styles.scss` does not stop a transition that is `!important`.
+- A transition names its properties, never `all`.
 - The content of a `mat-menu` is displayed in an overlay, outside the component. A scoped selector such as `.language-switcher .flag-icon` never reaches it: style it in the `::ng-deep .mat-mdc-menu-panel` block of `navigation.component.scss`.
 - `.cta-button` is shared, in `styles.scss`, with `!important`: a component only adjusts its size.
 - Fonts are loaded by the `<link>` tags of `index.html`. Do not add an `@import` in `styles.scss`, it would load them twice.

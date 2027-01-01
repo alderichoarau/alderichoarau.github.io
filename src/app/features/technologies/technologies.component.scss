@@ -115,7 +115,13 @@
   color: var(--text-secondary);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  transition: all 0.2s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
   cursor: default;
   white-space: nowrap;
 

@@ -57,7 +57,7 @@ accessibility:
       done
     - npx --yes @axe-core/cli@4.13.0 http://localhost:4200
       --chrome-path /usr/bin/chromium --chromedriver-path /usr/bin/chromedriver
-      --chrome-options="no-sandbox,disable-dev-shm-usage,disable-gpu" --exit
+      --chrome-options="no-sandbox,disable-dev-shm-usage,disable-gpu" --load-delay 2000 --exit
 
 pages:
   stage: pages

@@ -52,6 +52,9 @@ updates:
     ignore:
       # Ignore Node.js version (handled separately)
       - dependency-name: "node"
+      # Angular and typescript-eslint only accept TypeScript >=6.0 <6.1. Remove once they accept 7.
+      - dependency-name: "typescript"
+        versions: [">=6.1"]
       # Ignore major Angular updates that need manual review
       # - dependency-name: "@angular/*"
       #   update-types: ["version-update:semver-major"]

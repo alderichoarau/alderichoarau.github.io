@@ -29,7 +29,7 @@ describe('ReferencesComponent', () => {
   });
 
   it('should have 8 references', () => {
-    expect(component.references.length).toBe(8);
+    expect(component.references).toHaveLength(8);
   });
 
   it('should contain expected reference names', () => {

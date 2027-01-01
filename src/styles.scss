@@ -95,6 +95,7 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   font-weight: 400;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -117,7 +118,11 @@ html {
     color: var(--text-dark) !important;
     box-shadow: 0 4px 15px rgba(var(--accent-rgb), 0.3) !important;
     border: none !important;
-    transition: all 0.3s ease !important;
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease !important;
+    }
     font-weight: 600 !important;
 
     &:hover {
@@ -156,9 +161,11 @@ html {
   backdrop-filter: blur(10px) !important;
   color: var(--text-primary) !important;
   box-shadow: 0 8px 32px var(--shadow-medium) !important;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease !important;
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease !important;
+  }
 
   &:hover {
     transform: translateY(-4px) !important;
@@ -250,7 +257,12 @@ html {
   color: var(--text-primary);
   font-weight: 500;
   font-size: 0.9rem;
-  transition: all 0.3s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color 0.3s ease,
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
   backdrop-filter: blur(10px);
 
   &:hover {
@@ -286,7 +298,12 @@ html {
   border-radius: 20px !important;
   backdrop-filter: blur(15px) !important;
   overflow: hidden !important;
-  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      border-color 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+      box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+      transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+  }
 
   &:hover {
     transform: translateY(-8px) !important;
@@ -339,7 +356,11 @@ html {
   font-weight: 600 !important;
   font-size: 1.1rem !important;
   text-decoration: none !important;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+      box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+  }
   box-shadow: 0 8px 30px rgba(var(--accent-rgb), 0.3) !important;
 
   &:hover {
@@ -407,7 +428,11 @@ html {
 .animate-on-scroll {
   opacity: 0;
   transform: translateY(30px);
-  transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 0.6s cubic-bezier(0.25, 0.8, 0.25, 1),
+      transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
 
   &.in-view {
     opacity: 1;
@@ -581,7 +606,11 @@ html {
 
 // Smooth transitions for hover effects
 .hover-lift {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
 
   &:hover {
     transform: translateY(-5px);
@@ -590,7 +619,9 @@ html {
 }
 
 .hover-scale {
-  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
 
   &:hover {
     transform: scale(1.05);
@@ -799,13 +830,6 @@ img {
   100% {
     transform: translateX(100%);
   }
-}
-
-// Optimize font rendering
-body {
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 // Content visibility for performance
