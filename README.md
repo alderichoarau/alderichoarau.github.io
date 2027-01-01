@@ -87,7 +87,7 @@ Issues and pull requests should be opened on GitHub.
 
 ## Quick Start
 
-**Requirements:** Node.js 26+, npm 11+
+**Requirements:** Node.js 26, npm 11+
 
 ```bash
 git clone https://github.com/alderichoarau/alderichoarau.github.io.git

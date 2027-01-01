@@ -1,5 +1,6 @@
-# Claude Code
-.claude/
+# Claude Code: only the shared settings are tracked
+.claude/*
+!.claude/settings.json
 
 # macOS
 .DS_Store
